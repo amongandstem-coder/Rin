@@ -1,0 +1,454 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+Rayfield:Notify({
+   Title = "thank you for using this script",
+   Content = "by RKX",
+   Duration = 6.5,
+   Image = 4483362458,
+})
+
+local Window = Rayfield:CreateWindow({
+   Name = "redFox",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Rayfield Interface Suite",
+   LoadingSubtitle = "by Sirius",
+   ShowText = "Rayfield", -- for mobile users to unhide Rayfield, change if you'd like
+   Theme = "AmberGlow", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from emitting warnings when the script has a version mismatch with the interface.
+
+   -- ScriptID = "sid_xxxxxxxxxxxx", -- Your Script ID from developer.sirius.menu — enables analytics, managed keys, and script hosting
+
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "Big Hub"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include Discord.gg/. E.g. Discord.gg/ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the Discord every time they load it up
+   },
+
+   KeySystem = false, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique, as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Hello"} -- List of keys that the system will accept, can be RAW file links (pastebin, github, etc.) or simple strings ("hello", "key22")
+   }
+})
+
+local Tab = Window:CreateTab("Tab", 4483362458) -- Title, Image
+
+local Button = Tab:CreateButton({
+   Name = "infinity jump",
+   Callback = function()
+ -- RedFox Infinite Jump (LocalScript)
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+
+local InfiniteJump = true
+
+UserInputService.JumpRequest:Connect(function()
+	if InfiniteJump then
+		local character = player.Character or player.CharacterAdded:Wait()
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+
+		if humanoid then
+			humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end
+end)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "+300 Speed",
+   Callback = function()
+   -- RedFox +300 Speed (LocalScript)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function setSpeed(character)
+	local humanoid = character:WaitForChild("Humanoid")
+	humanoid.WalkSpeed = 300
+end
+
+if player.Character then
+	setSpeed(player.Character)
+end
+
+player.CharacterAdded:Connect(setSpeed)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "normal Speed",
+   Callback = function()
+   -- RedFox +300 Speed (LocalScript)
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local function setSpeed(character)
+	local humanoid = character:WaitForChild("Humanoid")
+	humanoid.WalkSpeed = 16
+end
+
+if player.Character then
+	setSpeed(player.Character)
+end
+
+player.CharacterAdded:Connect(setSpeed)
+   end,
+})
+
+local Tab = Window:CreateTab("teleport", 4483362458) -- Title, Image
+
+local Button = Tab:CreateButton({
+   Name = "tp Bass  ",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new(-40 , 49, -458)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp common",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -22, 40, -292)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp uncommon",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -5, 39, 139)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+  
+local Button = Tab:CreateButton({
+   Name = "tp rare",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -3, 46, 563)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp epic",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -4, 51, 1088)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp Legendary",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -6, 47, 1685)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp mythical",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -3, 48, 2438)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp secret",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( 2, 46, 3301)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp celestial",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( 3, 45, 4183)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp Divine",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( 2, 58, 5377)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp cosmic",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( -33, 55, 7324)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
+
+local Button = Tab:CreateButton({
+   Name = "tp ethereal",
+   Callback = function()
+   -- RedFox Teleport (LocalScript)
+
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer
+
+local TELEPORT_POSITION = Vector3.new( 4, 39, 8931)
+-- ↑ Change these numbers:
+-- X = 0
+-- Y = 10
+-- Z = 0
+
+local function teleportCharacter(character)
+	local rootPart = character:WaitForChild("HumanoidRootPart")
+	rootPart.CFrame = CFrame.new(TELEPORT_POSITION)
+end
+
+if player.Character then
+	teleportCharacter(player.Character)
+end
+
+player.CharacterAdded:Connect(teleportCharacter)
+   end,
+})
